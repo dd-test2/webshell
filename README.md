@@ -14,15 +14,17 @@ python -m pip install -e ".[dev]"
 ## Run
 
 ```bash
-python -m uvicorn app.main:app --reload
+python -m app
 ```
 
-The API starts at `http://127.0.0.1:8000`.
+The API starts at `http://127.0.0.1` on port `80`.
+
+On Linux/macOS, binding to port `80` may require elevated privileges or running inside a container with port `80` exposed.
 
 ## Health Check
 
 ```bash
-curl http://127.0.0.1:8000/health
+curl http://127.0.0.1/health
 ```
 
 Response:
