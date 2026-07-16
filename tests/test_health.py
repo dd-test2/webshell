@@ -21,7 +21,7 @@ def test_request_host_returns_upstream_result(monkeypatch) -> None:
 
     class FakeAsyncClient:
         def __init__(self, **kwargs) -> None:
-            pass
+            assert kwargs["verify"] is False
 
         async def __aenter__(self):
             return self
@@ -53,7 +53,7 @@ def test_request_host_defaults_to_http(monkeypatch) -> None:
 
     class FakeAsyncClient:
         def __init__(self, **kwargs) -> None:
-            pass
+            assert kwargs["verify"] is False
 
         async def __aenter__(self):
             return self

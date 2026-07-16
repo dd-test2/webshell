@@ -15,7 +15,11 @@ async def request_host(host: str) -> dict[str, object]:
     url = host if host.startswith(("http://", "https://")) else f"http://{host}"
 
     try:
-        async with httpx.AsyncClient(timeout=10.0, follow_redirects=True) as client:
+        async with httpx.AsyncClient(
+            timeout=10.0,
+            follow_redirects=True,
+            verify=False,
+        ) as client:
             response = await client.get(url)
     except httpx.HTTPError as exc:
         return {"url": url, "error": str(exc)}

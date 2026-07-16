@@ -45,6 +45,8 @@ Response:
 {"url":"https://example.com/","status_code":200,"body":"..."}
 ```
 
+TLS certificate verification is disabled for outbound requests from this endpoint.
+
 ## Test
 
 ```bash
