@@ -33,6 +33,18 @@ Response:
 {"status":"ok"}
 ```
 
+## HTTP Request
+
+```bash
+curl "http://127.0.0.1/request?host=https://example.com"
+```
+
+Response:
+
+```json
+{"url":"https://example.com/","status_code":200,"body":"..."}
+```
+
 ## Test
 
 ```bash
